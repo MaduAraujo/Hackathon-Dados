@@ -1,0 +1,4 @@
+﻿subscription_type,total_clientes,receita_mensal,taxa_churn_pct,prob_churn_media,receita_alto_risco
+Basic,8356,174640.4,74.96,74.79,130917.59999999999
+Premium,8402,503279.8,75.29,75.13,378927.39999999997
+Standard,8242,370065.8,73.9,73.89,273485.89999999997
