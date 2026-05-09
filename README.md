@@ -1,42 +1,35 @@
-# Análise e Predição de Churn para Serviços de Streaming
+# Netflix Churn Analysis & Prediction
 
-Este projeto explora e visualiza dados de usuários da Netflix para compreender o comportamento do usuário, preferências de assinatura e interesses de conteúdo. O objetivo é identificar clientes em risco, compreender os fatores que contribuem para o churn e desenvolver solução para mitigar essa evasão.
-
-## Visão geral da base de dados
-
-O conjunto de dados contém as seguintes 8 colunas e 25.000 linhas:
-
-
-| Nome da coluna      | Descrição                                    |
-|---------------------|----------------------------------------------|
-| `User_ID	`         | ID de usuário exclusivo                      |
-| `Name`              | Nome do usuário                              |
-| `Age`               | Idade do usuário                             |
-| `Country`           | País do usuário                              |
-| `Subscription_Type` | Tipo de assinatura                           |
-| `Watch_Time_Hour`   | Total de horas assistidas                    |
-| `Favorite_Genre`    | Gênero de conteúdo favorito do usuário       |
-| `Last_Login`        | Último registro de login                     |
+Este projeto explora e visualiza dados de usuários da Netflix para compreender o comportamento, preferências de assinatura e interesses de conteúdo. O objetivo principal é identificar clientes em risco, compreender os fatores que contribuem para o **churn** e desenvolver soluções estratégicas para mitigar essa evasão.
 
 ---
 
-## Técnicas Utilizadas
+## Visão Geral da Base de Dados
 
-- Pré-Processamento de Dados
-- Análise Exploratória (EDA)
-- Modelagem de Machine Learning
-- Simulações Estratégicas
+O conjunto de dados contém **25.000 linhas** com informações demográficas e de consumo:
+
+| Coluna | Descrição |
+| --- | --- |
+| `User_ID` | ID exclusivo do usuário |
+| `Name` | Nome do usuário |
+| `Age` | Idade (13 a 80 anos) |
+| `Country` | País de origem |
+| `Subscription_Type` | Tipo de plano (Básico, Padrão, Premium) |
+| `Watch_Time_Hour` | Total de horas assistidas |
+| `Favorite_Genre` | Gênero favorito |
+| `Last_Login` | Data do último registro de login |
 
 ---
 
 ## Ferramentas Utilizadas
 
-| Categoria | Bibliotecas |
+| Categoria | Ferramentas |
 | --- | --- |
-| **Manipulação** | `Pandas`, `NumPy` |
+| **Linguagem** | `Python` |
+| **Manipulação de Dados** | `Pandas`, `NumPy` |
 | **Visualização** | `Matplotlib`, `Seaborn`, `Plotly` |
-| **Banco de Dados** | `SQLAlchemy` / `SQLite3` |
-| **Sistema/Arquivos** | `OS`, `Glob`, `IO`, `Google.colab` |
+| **Banco de Dados** | `SQLAlchemy`, `SQLite3` |
+| **Ambiente/Sistema** | `OS`, `Glob`, `IO`, `Google Colab` |
 
 ### Machine Learning (Classificação)
 
@@ -67,37 +60,49 @@ Para medir a eficácia dos modelos, foram geradas:
 * **Curva ROC:** Análise da taxa de verdadeiros positivos vs. falsos positivos.
 * **Classification Report:** Resumo detalhado das métricas de classificação.
 
+---
+
 ## Resumo e Principais Insights
 
-Este projeto analisou o comportamento de uma base de dados de usuários da Netflix para entender os fatores que levam à evasão (**churn**). Abaixo, os pontos mais relevantes extraídos da análise:
+A análise revelou padrões cruciais sobre por que os usuários abandonam a plataforma.
 
 ### Panorama de Churn e Retenção
 
-* **Taxa de Churn Crítica:** **74,7%** dos usuários foram classificados em churn (critério de inatividade > 90 dias).
+* **Taxa de Churn Crítica:** **74,7%** dos usuários foram classificados em churn (inatividade > 90 dias).
 * **Fidelidade (Tenure):** A mediana do tempo de permanência estimada é de **33 meses**.
-* **O Mito do Engajamento:** > **Insight:** Não existe diferença significativa no tempo de visualização entre ativos (**501,75h**) e em churn (**500,04h**). Isso prova que alto consumo de conteúdo não garante a retenção.
+
+> [!IMPORTANT]
+> **O Mito do Engajamento:** Não existe diferença significativa no tempo de visualização entre ativos (**501,75h**) e usuários em churn (**500,04h**). Isso prova que alto consumo de conteúdo não garante, por si só, a retenção.
 
 ### Perfil e Comportamento
 
-* **Público Alvo:** Abrange idades de **13 a 80 anos**, com média de **46 anos**.
-* **Preferências:** O gênero **Terror** é o favorito absoluto na base. Usuários das categorias *Senior* e *Master* concentram-se em Documentários, Terror e Drama.
-* **Assinaturas:** O plano **Premium** é o mais popular, porém é o que apresenta a maior taxa de evasão (**75,29%**).
+* **Público Alvo:** Média de idade de **46 anos**, abrangendo de adolescentes a idosos.
+* **Preferências:** O gênero **Terror** é o favorito absoluto na base global.
+* **Planos em Alerta:** O plano **Premium** é o mais popular, mas possui a maior taxa de evasão (**75,29%**).
 
 #### Média de Visualização por Plano
 
 | Tipo de Assinatura | Média de Horas Assistidas |
 | --- | --- |
-| **Básica** | 502,99h |
+| **Básico** | 502,99h |
 | **Premium** | 501,40h |
 | **Padrão** | 496,94h |
 
 ### Impacto Geográfico e Financeiro
 
-* **Liderança de Mercado:** O **Reino Unido (UK)** possui o maior número de usuários e é o país mais ativo no dataset.
-* **Receita em Risco:** UK, México e Brasil são os mercados com maior potencial de perda financeira baseada no volume de usuários ativos em risco.
+* **Liderança:** O **Reino Unido (UK)** é o mercado mais ativo e com maior número de usuários.
+* **Risco Financeiro:** UK, México e Brasil concentram o maior volume de receita em risco devido à alta densidade de usuários ativos em iminência de churn.
 
 ---
 
-### Conclusão Estratégica
+## Conclusão Estratégica
 
-A análise sugere que a estratégia de retenção não deve focar apenas em "tempo de tela", mas sim em segmentação por tipo de plano (especialmente o Premium) e em campanhas geolocalizadas para os mercados líderes.
+A análise sugere que a estratégia de retenção deve evoluir de uma visão puramente focada em "tempo de tela" para uma abordagem de **segmentação de valor**:
+
+1. **Revisão do Plano Premium:** Investigar por que o plano mais caro tem a maior evasão.
+2. **Campanhas Geolocalizadas:** Foco agressivo em retenção nos mercados do Reino Unido, Brasil e México.
+3. **Modelo Preditivo:** Utilizar o classificador desenvolvido para disparar ações de marketing (cupons/conteúdo exclusivo) antes que o usuário atinja os 90 dias de inatividade.
+
+---
+
+> *Projeto desenvolvido como parte da trilha de Dados - Ada Tech*
